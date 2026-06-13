@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===========================================================================
+   Base — « L'artisan fiable »
+   =========================================================================== */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Décalage du scroll par ancre pour ne pas masquer les titres sous le header. */
+  section[id],
+  [id].anchor-offset {
+    scroll-margin-top: 5rem;
+  }
+
+  /* Titres : display condensée, capitales légères. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), system-ui, sans-serif;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: #e8841f;
+    color: #08272e;
+  }
+
+  /* Focus clavier visible partout (accessibilité). Les boutons cuivre
+     redéfinissent leur propre anneau foncé via des classes utilitaires. */
+  :focus-visible {
+    outline: 3px solid #e8841f;
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+}
+
+/* ===========================================================================
+   Reveal au scroll — discret, et désactivé si l'utilisateur préfère moins
+   d'animation. Sans JS, le <noscript> du layout force l'affichage.
+   =========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.6s ease-out;
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal[data-delay="1"] {
+    transition-delay: 0.08s;
+  }
+  .reveal[data-delay="2"] {
+    transition-delay: 0.16s;
+  }
+  .reveal[data-delay="3"] {
+    transition-delay: 0.24s;
+  }
+}
+
+/* La pastille « disponible » ne pulse que si l'animation est permise. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-dot {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ===========================================================================
+   Signature — filet cuivre conducteur
+   =========================================================================== */
+@layer components {
+  .filet-cuivre {
+    background-image: linear-gradient(90deg, #e8841f 0%, #cb7212 100%);
+  }
+}
